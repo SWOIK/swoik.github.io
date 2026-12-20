@@ -1,0 +1,140 @@
+<!-- วางทั้งก้อนนี้ใน Elementor > HTML widget (ไม่ต้องมี html/head/body) -->
+<style>
+#pkc-loan{--y:#fdbf01;--org:#fcaf45;--dark:#464542;--brown:#a16207;--ink:#333;--mute:#555;--line:#ececec;font-family:Sarabun,sans-serif;font-size:17px;color:var(--ink);line-height:1.6;max-width:1000px;margin:0 auto;padding:8px 0}
+#pkc-loan *,#pkc-loan *::before,#pkc-loan *::after{box-sizing:border-box}
+#pkc-loan .pkc-lead{text-align:center;color:var(--mute);margin:0 0 22px}
+#pkc-loan .pkc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#pkc-loan .pkc-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+#pkc-loan .pkc-card.pkc-res{background:var(--y)}
+#pkc-loan .pkc-h2{margin:0 0 16px;font-size:30px;line-height:1.25;font-weight:700;color:var(--org);font-family:inherit}
+#pkc-loan .pkc-res .pkc-h2{color:var(--dark)}
+#pkc-loan label{display:block;font-weight:500;font-size:16px;color:#374151;margin:0 0 6px}
+#pkc-loan .pkc-field{margin-bottom:18px}
+#pkc-loan .pkc-inp{position:relative}
+#pkc-loan .pkc-inp input{display:block;width:100%;height:auto;margin:0;font:inherit;font-size:18px;padding:11px 64px 11px 18px;background:#f9f9f9;border:1px solid #f9f9f9;border-radius:5px;color:#2a2a2a;box-shadow:none}
+#pkc-loan .pkc-inp input:focus{outline:2px solid var(--y);background:#fff}
+#pkc-loan .pkc-inp span{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#pkc-loan .pkc-hint{font-size:14px;color:var(--mute);margin-top:4px;line-height:1.5}
+#pkc-loan .pkc-warn{font-size:14px;color:#b42318;margin-top:4px;display:none}
+#pkc-loan .pkc-terms{display:flex;flex-wrap:wrap;gap:8px}
+#pkc-loan .pkc-terms button{font:inherit;font-size:16px;font-weight:600;line-height:1.4;min-width:60px;padding:8px 10px;border:0;background:var(--y);color:#2b2b2b;border-radius:3px;cursor:pointer;text-transform:none;box-shadow:none}
+#pkc-loan .pkc-terms button:hover,#pkc-loan .pkc-terms button:focus{background:var(--y);color:#2b2b2b}
+#pkc-loan .pkc-terms button[aria-pressed=true],#pkc-loan .pkc-terms button[aria-pressed=true]:hover,#pkc-loan .pkc-terms button[aria-pressed=true]:focus{background:var(--dark);color:#fff}
+#pkc-loan .pkc-box{background:#fff;border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#pkc-loan .pkc-lbl{font-size:18px;font-weight:600;color:var(--dark);margin:0 0 6px}
+#pkc-loan .pkc-box b{font-size:28px;color:var(--brown)}
+#pkc-loan .pkc-box em{font-style:normal;color:var(--brown)}
+#pkc-loan table{margin:0;border:0}
+#pkc-loan .pkc-rows{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:4px;background:transparent}
+#pkc-loan .pkc-rows td{padding:6px 0;border:0;border-bottom:1px solid rgba(0,0,0,.12);background:transparent}
+#pkc-loan .pkc-rows td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+#pkc-loan .pkc-rates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+#pkc-loan .pkc-rate{background:#fff;border-radius:8px;padding:12px}
+#pkc-loan .pkc-rate small{display:block;font-size:14px;color:var(--dark);font-weight:600}
+#pkc-loan .pkc-rate b{font-size:22px;color:var(--brown);white-space:nowrap}
+#pkc-loan .pkc-rate span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}
+#pkc-loan .pkc-save{margin-top:12px;background:#fff;border-left:4px solid var(--dark);padding:10px 12px;border-radius:6px;font-size:15px}
+#pkc-loan .pkc-tbl{margin-top:24px}
+#pkc-loan .pkc-scroll{overflow:auto;max-height:460px;border-radius:8px;border:1px solid var(--line)}
+#pkc-loan table.pkc-sch{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+#pkc-loan .pkc-sch th{position:sticky;top:0;background:var(--y);color:#2b2b2b;font-weight:700;padding:8px 10px;text-align:right;border:0}
+#pkc-loan .pkc-sch th:first-child,#pkc-loan .pkc-sch td:first-child{text-align:center}
+#pkc-loan .pkc-sch td{padding:7px 10px;text-align:right;border:0;border-bottom:1px solid #f1f1f1;background:#fff}
+#pkc-loan .pkc-sch tr:nth-child(even) td{background:#fffbef}
+#pkc-loan .pkc-note{font-size:14.5px;color:var(--mute);margin:18px 0 0;padding-left:1.2em}
+#pkc-loan .pkc-note li{margin-bottom:4px}
+@media(max-width:760px){#pkc-loan .pkc-grid{grid-template-columns:1fr}#pkc-loan .pkc-h2{font-size:24px}}
+@media(max-width:480px){#pkc-loan .pkc-card{padding:16px}#pkc-loan .pkc-rate{padding:10px}#pkc-loan .pkc-rate b{font-size:18px}#pkc-loan table.pkc-sch{min-width:0;font-size:12.5px}#pkc-loan .pkc-sch th,#pkc-loan .pkc-sch td{padding:6px 5px}}
+</style>
+
+<div id="pkc-loan">
+<p class="pkc-lead">ดอกเบี้ยคงที่ 0.60–1.30% ต่อเดือน (7.20–15.60% ต่อปี) หรือเทียบเท่าราว 12.24–27.78% ต่อปี แบบลดต้นลดดอก ขึ้นอยู่กับจำนวนงวด</p>
+
+<div class="pkc-grid">
+<section class="pkc-card" aria-labelledby="pkc-h-in">
+<h2 class="pkc-h2" id="pkc-h-in">ข้อมูลสินเชื่อ</h2>
+<div class="pkc-field">
+<label for="pkc-amt">วงเงินที่ต้องการ</label>
+<div class="pkc-inp"><input id="pkc-amt" type="text" inputmode="numeric" value="100,000"><span>บาท</span></div>
+<div class="pkc-hint">สูงสุด 100,000 บาทต่อราย หรือ 300,000 บาทเมื่อมีผู้กู้ร่วม</div>
+<div class="pkc-warn" id="pkc-w-amt"></div>
+</div>
+<div class="pkc-field">
+<label for="pkc-rate">ดอกเบี้ยคงที่ต่อเดือน</label>
+<div class="pkc-inp"><input id="pkc-rate" type="number" step="0.01" min="0.6" max="1.3" value="1.15"><span>%</span></div>
+<div class="pkc-hint">0.60–1.30% ต่อเดือน (7.20–15.60% ต่อปี) หรือเทียบเท่าราว 12.24–27.78% ต่อปี แบบลดต้นลดดอก ขึ้นอยู่กับจำนวนงวด หลักทรัพย์ และระดับความเสี่ยงของลูกค้า</div>
+<div class="pkc-warn" id="pkc-w-rate"></div>
+</div>
+<div class="pkc-field">
+<label id="pkc-l-term">จำนวนงวด (เดือน)</label>
+<div class="pkc-terms" id="pkc-terms" role="group" aria-labelledby="pkc-l-term"></div>
+<div class="pkc-hint">ผ่อน 6–84 งวด ลูกค้าเก่าผ่อนได้สูงสุด 120 งวด</div>
+</div>
+</section>
+
+<section class="pkc-card pkc-res" aria-labelledby="pkc-h-out" aria-live="polite">
+<h2 class="pkc-h2" id="pkc-h-out">ผลลัพธ์การคำนวณ</h2>
+<p class="pkc-lbl">ค่างวดต่อเดือน (เท่ากันทุกงวด)</p>
+<div class="pkc-box"><b id="pkc-pay">–</b><em>บาท/เดือน</em></div>
+<table class="pkc-rows">
+<tr><td>ดอกเบี้ยรวมทั้งสัญญา</td><td id="pkc-tint">–</td></tr>
+<tr><td>ยอดชำระรวมทั้งสัญญา</td><td id="pkc-ttot">–</td></tr>
+</table>
+<div class="pkc-rates">
+<div class="pkc-rate"><small>ดอกเบี้ยคงที่</small><b id="pkc-flat">–</b><span>คิดจากเงินต้นตั้งต้นทุกงวด<br>ช่วงของบริษัท 7.20–15.60% ต่อปี</span></div>
+<div class="pkc-rate"><small>เทียบเท่าแบบลดต้นลดดอก</small><b id="pkc-eff">–</b><span>Effective Rate คิดจากเงินต้นที่เหลือจริง<br><span id="pkc-effr" style="display:inline;margin:0">–</span></span></div>
+</div>
+<div class="pkc-save" id="pkc-save"></div>
+</section>
+</div>
+
+<section class="pkc-card pkc-tbl" aria-labelledby="pkc-h-tb">
+<h2 class="pkc-h2" id="pkc-h-tb">ตารางผ่อนรายเดือน</h2>
+<p class="pkc-hint" style="margin:0 0 12px">ค่างวดเท่ากันทุกเดือน แต่ส่วนที่เป็นดอกเบี้ยลดลงทุกงวด เพราะคิดจากเงินต้นที่เหลือ ถ้าโปะเงินต้นเพิ่ม ดอกเบี้ยงวดถัดไปจะลดลง</p>
+<div class="pkc-scroll"><table class="pkc-sch"><thead><tr><th scope="col">งวด</th><th scope="col">ค่างวด</th><th scope="col">ดอกเบี้ย</th><th scope="col">เงินต้น</th><th scope="col">เงินต้นคงเหลือ</th></tr></thead><tbody id="pkc-sch"></tbody></table></div>
+<ul class="pkc-note">
+<li>ผลการคำนวณเป็นตัวเลขประมาณการ อาจปัดเศษต่างจากสัญญาจริงเล็กน้อย ใช้อ้างอิงหรือประกอบการขอสินเชื่อไม่ได้</li>
+<li>อัตราดอกเบี้ยและค่าธรรมเนียมเป็นไปตามประกาศของบริษัท การอนุมัติขึ้นอยู่กับดุลยพินิจของบริษัท</li>
+<li>อัตราเทียบเท่าแบบลดต้นลดดอกขึ้นอยู่กับจำนวนงวด ดอกเบี้ยคงที่ 0.60–1.30% ต่อเดือน เทียบเท่าราว 12.24–27.78% ต่อปี สำหรับการผ่อน 6–84 งวด และราว 11.98–22.97% ต่อปี สำหรับลูกค้าเก่าที่ผ่อน 120 งวด</li>
+<li>ตัวอย่างการปิดก่อนกำหนดคิดจากเงินต้นคงเหลือแบบลดต้นลดดอก ยอดปิดจริงให้สอบถามสาขา</li>
+<li>เลือกผ่อนนานขึ้น ค่างวดต่อเดือนลดลง แต่ดอกเบี้ยรวมทั้งสัญญาเพิ่มขึ้น</li>
+</ul>
+</section>
+</div>
+
+<script>
+(function(){
+var root=document.getElementById('pkc-loan');
+if(!root||root.getAttribute('data-ready'))return;
+root.setAttribute('data-ready','1');
+var TERMS=[6,12,18,24,36,48,60,72,84,120],term=12;
+function g(id){return root.querySelector('#pkc-'+id)}
+function f2(n){return n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function f0(n){return Math.round(n).toLocaleString('th-TH')}
+var termBox=g('terms');
+TERMS.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',t===term);b.onclick=function(){term=t;[].forEach.call(termBox.children,function(x){x.setAttribute('aria-pressed',+x.textContent===t)});calc()};termBox.appendChild(b)});
+// monthly effective rate r such that the flat instalment repays P over n months
+function effMonthly(P,A,n){var lo=1e-9,hi=1;for(var i=0;i<200;i++){var r=(lo+hi)/2,pv=A*(1-Math.pow(1+r,-n))/r;if(pv>P)lo=r;else hi=r}return(lo+hi)/2}
+function calc(){
+ var P=parseFloat(g('amt').value.replace(/[^\d.]/g,''))||0,fr=parseFloat(g('rate').value)||0,n=term;
+ g('w-amt').style.display=P>300000?'block':'none';g('w-amt').textContent='เกินวงเงินสูงสุด 300,000 บาท (เมื่อมีผู้กู้ร่วม)';
+ var bad=fr<0.6||fr>1.3;g('w-rate').style.display=bad?'block':'none';g('w-rate').textContent='ดอกเบี้ยอยู่ในช่วง 0.60–1.30% ต่อเดือน';
+ if(!P||!fr){['pay','tint','ttot','flat','eff'].forEach(function(i){g(i).textContent='–'});g('sch').innerHTML='';g('save').textContent='';return}
+ var A=P/n+P*fr/100,TI=A*n-P,r=effMonthly(P,A,n);
+ g('pay').textContent=f2(A);g('tint').textContent=f2(TI)+' บาท';g('ttot').textContent=f2(A*n)+' บาท';
+ g('flat').textContent=(fr*12).toFixed(2)+'% ต่อปี';
+ var lo=effMonthly(1,1/n+0.006,n)*1200,hi=effMonthly(1,1/n+0.013,n)*1200;
+ g('effr').textContent='ผ่อน '+n+' งวด อยู่ในช่วง '+lo.toFixed(2)+'–'+hi.toFixed(2)+'% ต่อปี';
+ g('eff').textContent=(r*1200).toFixed(2)+'% ต่อปี';
+ var bal=P,h='',half=0;
+ for(var k=1;k<=n;k++){var it=bal*r,pr=A-it;if(k===n){pr=bal;it=A-pr}bal=Math.max(0,bal-pr);if(k===Math.ceil(n/2))half=bal;
+  h+='<tr><td>'+k+'</td><td>'+f2(A)+'</td><td>'+f2(it)+'</td><td>'+f2(pr)+'</td><td>'+f2(bal)+'</td></tr>'}
+ g('sch').innerHTML=h;
+ var kk=Math.ceil(n/2),paid=A*kk,payoff=half,saved=A*n-paid-payoff;
+ g('save').innerHTML=n>=12?'ตัวอย่างการปิดก่อนกำหนด: ถ้าผ่อนครบ '+kk+' งวดแล้วปิดยอด จ่ายเงินต้นคงเหลือราว <b>'+f0(payoff)+'</b> บาท ประหยัดดอกเบี้ยส่วนที่เหลือได้ราว <b>'+f0(saved)+'</b> บาท':'ผ่อนครบตามสัญญาแล้วไม่มีหนี้คงเหลือ';
+}
+g('amt').addEventListener('input',function(e){var v=e.target.value.replace(/[^\d]/g,'');e.target.value=v?(+v).toLocaleString('th-TH'):'';calc()});
+g('rate').addEventListener('input',calc);
+calc();
+})();
+</script>
